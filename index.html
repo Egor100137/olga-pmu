@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ольга | PMU & Ресницы Иваново</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Плавная анимация появления */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.3s; opacity: 0; }
+        
+        /* Эффект увеличения фото */
+        .portfolio-img { transition: transform 0.4s ease; }
+        .portfolio-img:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-[#faf8f5] text-gray-800">
+
+    <!-- Шапка (Меню) -->
+    <header class="absolute top-0 w-full flex justify-between items-center p-6 z-30 text-white">
+        <div class="text-xl font-bold tracking-widest uppercase">Olga PMU</div>
+        <!-- Ссылка на ВК для записи -->
+        <a href="https://vk.com/club242093076" target="_blank" class="border border-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-white hover:text-black transition">Записаться</a>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="relative h-screen flex items-center justify-center text-center px-4 overflow-hidden">
+        
+        <!-- Фоновое фото -->
+        <div class="absolute inset-0 z-0">
+            <img src="main.jpg" class="w-full h-full object-cover" alt="Ольга ПМ">
+            <div class="absolute inset-0 bg-black/50"></div> <!-- Затемнение -->
+        </div>
+
+        <!-- 3D-частицы -->
+        <canvas id="particles-canvas" class="absolute inset-0 z-10 pointer-events-none"></canvas>
+        
+        <!-- Текст на главном экране -->
+        <div class="relative z-20 text-white max-w-3xl mt-10">
+            <h1 class="serif text-5xl md:text-7xl mb-6 animate-fade-in-up">Искусство<br><span class="italic text-gray-200">естественной красоты</span></h1>
+            <p class="text-lg md:text-xl font-light mb-10 animate-fade-in-up delay-1 text-gray-100">Перманентный макияж и наращивание ресниц в Иваново. Подчеркните вашу индивидуальность.</p>
+            <a href="https://vk.com/club242093076" target="_blank" class="inline-block bg-white text-black px-10 py-4 uppercase tracking-widest text-sm font-semibold hover:bg-gray-200 transition animate-fade-in-up delay-1 shadow-lg">Записаться онлайн</a>
+        </div>
+    </section>
+
+    <!-- Блок Услуг -->
+    <section class="py-24 px-6 max-w-5xl mx-auto">
+        <h2 class="serif text-4xl text-center mb-16">Мои услуги</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="bg-white p-10 border border-gray-100 shadow-sm hover:shadow-lg transition">
+                <h3 class="serif text-2xl mb-3 text-gray-900">Брови</h3>
+                <p class="text-gray-500 text-sm mb-6">Пудровое напыление, микроблейдинг</p>
+                <div class="text-xl font-semibold text-[#c7a17a]">от 2500 ₽</div>
+            </div>
+            <div class="bg-white p-10 border border-gray-100 shadow-sm hover:shadow-lg transition">
+                <h3 class="serif text-2xl mb-3 text-gray-900">Губы</h3>
+                <p class="text-gray-500 text-sm mb-6">Акварельная техника, контур</p>
+                <div class="text-xl font-semibold text-[#c7a17a]">от 2500 ₽</div>
+            </div>
+            <div class="bg-white p-10 border border-gray-100 shadow-sm hover:shadow-lg transition">
+                <h3 class="serif text-2xl mb-3 text-gray-900">Ресницы</h3>
+                <p class="text-gray-500 text-sm mb-6">Наращивание 2D, 3D</p>
+                <div class="text-xl font-semibold text-[#c7a17a]">от 1500 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок Портфолио -->
+    <section class="py-20 bg-white">
+        <h2 class="serif text-4xl text-center mb-12">Мои работы</h2>
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="overflow-hidden rounded-lg shadow-lg">
+                <img src="brows.jpg" class="w-full h-80 object-cover portfolio-img" alt="Брови">
+            </div>
+            <div class="overflow-hidden rounded-lg shadow-lg">
+                <img src="lips.jpg" class="w-full h-80 object-cover portfolio-img" alt="Губы">
+            </div>
+            <div class="overflow-hidden rounded-lg shadow-lg">
+                <img src="lashes.jpg" class="w-full h-80 object-cover portfolio-img" alt="Ресницы">
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок Преимущества (Почему я) -->
+    <section class="py-20 px-6 max-w-5xl mx-auto bg-[#faf8f5]">
+        <h2 class="serif text-4xl text-center mb-12">Почему выбирают меня</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center p-4">
+                <div class="text-3xl mb-4">🩺</div>
+                <h4 class="font-semibold text-lg mb-2">Безопасность</h4>
+                <p class="text-gray-500 text-sm">Честный разговор о противопоказаниях. Если есть риски — я скажу об этом и предложу альтернативу.</p>
+            </div>
+            <div class="text-center p-4">
+                <div class="text-3xl mb-4">📋</div>
+                <h4 class="font-semibold text-lg mb-2">Подготовка</h4>
+                <p class="text-gray-500 text-sm">Предоставляю подробный чек-лист подготовки за 3-7 дней до процедуры, чтобы результат радовал долго.</p>
+            </div>
+            <div class="text-center p-4">
+                <div class="text-3xl mb-4">✨</div>
+                <h4 class="font-semibold text-lg mb-2">Индивидуальность</h4>
+                <p class="text-gray-500 text-sm">Подбор формы и оттенка не по шаблону, а под ваши черты лица и типаж.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок Обо мне -->
+    <section class="py-24 px-6 max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12 bg-white rounded-lg shadow-sm">
+        <div class="md:w-1/2 w-full p-6">
+            <img src="about.jpg" class="w-full rounded-lg shadow-xl" alt="Ольга с сертификатами">
+        </div>
+        <div class="md:w-1/2 w-full p-6">
+            <h2 class="serif text-4xl mb-6">Обо мне</h2>
+            <p class="text-gray-600 mb-4 leading-relaxed text-lg">
+                Я подхожу к работе с максимальной ответственностью. Прошла полноценное обучение и имею сертификаты. Для меня важно не просто сделать красиво, но и безопасно.
+            </p>
+            <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                В сфере красоты нет мелочей. От качества подготовки до правильного ухода после процедуры зависит ваша уверенность в себе. Я всегда на связи с клиентами и после процедуры.
+            </p>
+        </div>
+    </section>
+
+    <!-- Блок Контактов -->
+    <section class="py-16 bg-[#1a1a1a] text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="serif text-3xl mb-8">Связаться со мной</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10 text-gray-300">
+                <div>
+                    <p class="text-sm uppercase tracking-widest mb-2 text-gray-500">Телефон</p>
+                    <a href="tel:+79014821704" class="text-xl hover:text-white transition">+7 901 482 17 04</a>
+                </div>
+                <div>
+                    <p class="text-sm uppercase tracking-widest mb-2 text-gray-500">Адрес</p>
+                    <p class="text-xl">г. Иваново, ТЦ-3</p>
+                </div>
+                <div>
+                    <p class="text-sm uppercase tracking-widest mb-2 text-gray-500">Соцсети</p>
+                    <a href="https://vk.com/club242093076" target="_blank" class="text-xl hover:text-white transition">Написать в ВК</a>
+                </div>
+            </div>
+            
+            <a href="https://vk.com/club242093076" target="_blank" class="inline-block border border-white px-10 py-4 uppercase tracking-widest text-sm font-semibold hover:bg-white hover:text-black transition">Записаться онлайн</a>
+            <p class="mt-12 text-xs text-gray-600">© 2026 Olga PMU. Иваново. Все права защищены.</p>
+        </div>
+    </section>
+
+    <!-- Скрипт 3D-частиц -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script>
+        const canvas = document.getElementById('particles-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 700;
+        const posArray = new Float32Array(particlesCount * 3);
+        
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 10;
+        }
+        
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.015,
+            color: 0xD4AF37, 
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending
+        });
+        
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+        
+        camera.position.z = 2;
+
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        document.addEventListener('mousemove', (event) => {
+            mouseX = event.clientX / window.innerWidth - 0.5;
+            mouseY = event.clientY / window.innerHeight - 0.5;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particlesMesh.rotation.y += 0.0005;
+            particlesMesh.rotation.x += 0.0002;
+            particlesMesh.rotation.y += mouseX * 0.001;
+            particlesMesh.rotation.x += mouseY * 0.001;
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+</body>
+</html>
